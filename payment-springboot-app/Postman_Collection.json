@@ -1,0 +1,188 @@
+{
+	"info": {
+		"_postman_id": "payment-api-collection",
+		"name": "Payment Spring Boot API",
+		"description": "API collection for Payment Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "POST - Add Payment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"paymentId\": 1001,\n    \"name\": \"Alice Johnson\",\n    \"date\": \"2024-05-02\",\n    \"status\": \"Completed\",\n    \"amount\": 10000.00,\n    \"paymentMethod\": \"Debit Card\",\n    \"description\": \"Product purchase\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/payments/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"add"
+					]
+				},
+				"description": "Add a new payment record to the database. Payment ID must be provided manually and cannot be null."
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Get All Payments",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/payments/all",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"all"
+					]
+				},
+				"description": "Retrieve all payment records from the database."
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Get Payment by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/payments/1001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"1001"
+					]
+				},
+				"description": "Retrieve a specific payment by its ID."
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Get Payments by Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/payments/status/Completed",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"status",
+						"Completed"
+					]
+				},
+				"description": "Retrieve all payments with a specific status (e.g., Completed, Pending, Failed)."
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Get Payments by Name",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/payments/name/Alice Johnson",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"name",
+						"Alice Johnson"
+					]
+				},
+				"description": "Retrieve all payments by customer name."
+			},
+			"response": []
+		},
+		{
+			"name": "PUT - Update Payment",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Alice Johnson Updated\",\n    \"date\": \"2024-05-03\",\n    \"status\": \"Completed\",\n    \"amount\": 12000.00,\n    \"paymentMethod\": \"Credit Card\",\n    \"description\": \"Updated product purchase\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/payments/update/1001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"update",
+						"1001"
+					]
+				},
+				"description": "Update an existing payment record by ID."
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE - Delete Payment",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/payments/delete/1001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"payments",
+						"delete",
+						"1001"
+					]
+				},
+				"description": "Delete a payment record by ID."
+			},
+			"response": []
+		}
+	]
+}
